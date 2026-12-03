@@ -33,8 +33,9 @@ jobs:
           python -m pip install -q --upgrade pip
           if [ -f requirements.txt ]; then pip install -q -r requirements.txt; fi
           pip install -q -e . 2>/dev/null || true
+          pip install -q pytest 2>/dev/null || true
           if ls test_*.py tests/test_*.py >/dev/null 2>&1; then
-            python -m unittest discover -v
+            python -m pytest -q
           else
             echo "sem testes ainda: portao passa declarando ausencia"
           fi

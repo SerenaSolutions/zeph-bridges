@@ -1,4 +1,5 @@
 import sys, os, csv, tempfile
+import pytest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from zeph_bridges.core import seal
 from zeph_bridges.numpy_bridge import decide_numpy
@@ -34,7 +35,7 @@ def test_sklearn_afirmacao_forte_confirma():
     assert r["veredito"] == "1"
 
 def test_cirq_ponte_quantica():
-    import cirq
+    cirq = pytest.importorskip("cirq")
     q = cirq.LineQubit.range(3)
     c = cirq.Circuit([cirq.H(q[0]), cirq.H(q[1]), cirq.H(q[2])])  # uniforme: p0=0.125
     from zeph_bridges.cirq_bridge import decide_cirq

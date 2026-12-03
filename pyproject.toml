@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zeph-bridges"
+version = "1.0.0"
+description = "Pontes de decisao Zephirum para numpy, csv, sklearn, cirq e braket"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+sklearn = ["scikit-learn"]
+cirq = ["cirq"]
+braket = ["amazon-braket-sdk"]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["zeph_bridges"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
